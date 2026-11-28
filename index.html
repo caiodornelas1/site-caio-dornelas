@@ -352,6 +352,7 @@ img { max-width: 100%; display: block; }
    ONDE ATENDO
 ═══════════════════════════ */
 #onde-atendo { background: var(--bg-2); padding: 130px 0; border-top: 1px solid var(--divider); }
+#onde-atendo .section-head { margin-bottom: 8px; }
 
 .locais-grid {
   display: grid;
@@ -362,7 +363,7 @@ img { max-width: 100%; display: block; }
 
 .local-card {
   background: var(--bg-2);
-  padding: 44px 36px;
+  padding: 32px 36px 44px;
   display: flex;
   flex-direction: column;
 }
@@ -396,6 +397,22 @@ img { max-width: 100%; display: block; }
   transition: color 0.2s, border-color 0.2s;
 }
 a.local-address:hover { color: var(--off); border-bottom-color: var(--faint); }
+.local-address.has-map { margin-bottom: 8px; }
+
+.local-map {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--off);
+  margin-bottom: 18px;
+  transition: color 0.2s, gap 0.2s;
+}
+.local-map:hover { color: var(--white); gap: 12px; }
 
 .local-note {
   font-size: 0.74rem;
@@ -832,10 +849,16 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
         <span data-pt="Segunda a Sábado" data-fr="Lundi – Samedi">Segunda a Sábado</span>
         <span>10h – 20h</span>
       </div>
-      <a class="local-address"
+      <a class="local-address has-map"
          href="https://www.google.com/maps/search/?api=1&query=1%20Cours%20de%20la%20R%C3%A9publique%2C%2093140%20Bondy"
          target="_blank" rel="noopener">
         1 Cours de la République, 93140 Bondy
+      </a>
+      <a class="local-map"
+         href="https://www.google.com/maps/search/?api=1&query=1%20Cours%20de%20la%20R%C3%A9publique%2C%2093140%20Bondy"
+         target="_blank" rel="noopener">
+        <span data-pt="Ver no mapa" data-fr="Voir sur la carte">Ver no mapa</span>
+        <span aria-hidden="true">&rarr;</span>
       </a>
       <p class="local-note">&nbsp;</p>
       <a class="btn btn-outline btn-block"
@@ -921,6 +944,12 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
       </div>
       <div class="servico-row">
         <span class="servico-name"><span data-pt="Sobrancelha" data-fr="Sourcils">Sobrancelha</span></span>
+      </div>
+      <div class="servico-row">
+        <span class="servico-name"><span data-pt="Sobrancelha com cera" data-fr="Sourcils à la cire">Sobrancelha com cera</span></span>
+      </div>
+      <div class="servico-row">
+        <span class="servico-name"><span data-pt="Higienização facial" data-fr="Nettoyage du visage">Higienização facial</span></span>
       </div>
       <div class="servico-row">
         <span class="servico-name"><span data-pt="Selagem" data-fr="Lissage">Selagem</span></span>
