@@ -740,6 +740,22 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
 .booking-preview { background: var(--bg); border: 1px solid var(--divider); padding: 18px; white-space: pre-line; color: var(--off); font-size: 0.92rem; line-height: 1.7; }
 .booking-note { color: var(--muted); font-size: 0.82rem; line-height: 1.7; text-align: center; }
 .booking-error { color: #e08a8a; font-size: 0.85rem; min-height: 1.2em; text-align: center; }
+
+/* ═══ MOBILE FIRST: sem samba lateral ═══ */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video { max-width: 100%; }
+.booking-form, .booking-form label, .booking-row > * { min-width: 0; }
+.booking-form input, .booking-form select, .booking-form textarea { min-width: 0; }
+.local-address { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .btn { white-space: normal; text-align: center; }
+  #agendar { padding: 70px 0; }
+  .chips span { padding: 12px 14px; }
+  .hero-name { font-size: clamp(3rem, 15vw, 4.2rem); }
+  .hero-subtitle { letter-spacing: 0.18em; }
+  .local-card { padding: 34px 22px; }
+  .local-address { font-size: 1.05rem; }
+}
 </style>
 </head>
 <body>
