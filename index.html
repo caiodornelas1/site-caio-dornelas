@@ -757,6 +757,25 @@ img, video { max-width: 100%; }
   .local-address { font-size: 1.05rem; }
 }
 .booking-form [hidden] { display: none !important; }
+
+/* ═══ MOBILE: página travada nas margens ═══ */
+html, body { overflow-x: hidden !important; width: 100%; }
+body { position: relative; touch-action: pan-y pinch-zoom; }
+section, header, footer, .section-inner, .locais-grid, .sobre-grid,
+.servicos-list, .faq-list, .stories-widget, .booking-form { max-width: 100%; }
+.locais-grid > *, .sobre-grid > *, .footer-top > *, .footer-mid > *,
+.footer-bottom > *, .hero-actions > * { min-width: 0; }
+.footer-nav, .social-row, .chips { flex-wrap: wrap; max-width: 100%; }
+.booking-form input[type="date"], .booking-form input[type="time"] {
+  -webkit-appearance: none; appearance: none; min-height: 52px;
+}
+@media (max-width: 600px) {
+  .section-inner { padding-left: 18px; padding-right: 18px; }
+  .stories-widget { width: 100%; }
+  .footer-top, .footer-mid, .footer-bottom { flex-direction: column; }
+  .footer-nav { gap: 16px 22px; }
+  #wa-float { right: 16px; bottom: 16px; }
+}
 </style>
 </head>
 <body>
