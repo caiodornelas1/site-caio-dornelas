@@ -377,10 +377,10 @@ img { max-width: 100%; display: block; }
   margin-bottom: 4px;
 }
 .local-place {
-  font-size: 0.6rem;
+  font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--navy-2);
+  color: var(--white);
   font-weight: 600;
   margin-bottom: 26px;
 }
@@ -389,8 +389,9 @@ img { max-width: 100%; display: block; }
 .local-hours span { display: block; }
 
 .local-address {
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
   line-height: 1.7;
   margin-bottom: 18px;
   border-bottom: 1px solid transparent;
@@ -718,6 +719,27 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
   #navbar { padding: 30px 64px; }
   #navbar.shrunk { padding: 18px 64px; }
 }
+
+/* ═══ AGENDAR (formulário) ═══ */
+#agendar { background: var(--bg-2); padding: 100px 0; border-top: 1px solid var(--divider); }
+.booking-form { max-width: 640px; margin: 0 auto; display: grid; gap: 22px; }
+.booking-form label { display: grid; gap: 8px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--off); }
+.booking-form input, .booking-form select, .booking-form textarea {
+  background: var(--bg); border: 1px solid var(--divider); color: var(--white);
+  padding: 15px 16px; font: inherit; font-size: 1rem; letter-spacing: normal; text-transform: none; width: 100%;
+  border-radius: 0; color-scheme: dark;
+}
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus { outline: 1px solid var(--navy-2); }
+.booking-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 560px) { .booking-row { grid-template-columns: 1fr; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { display: block; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 11px 16px; border: 1px solid var(--divider); color: var(--off); cursor: pointer; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: none; }
+.chips input:checked + span { background: var(--navy); border-color: var(--navy-2); color: var(--white); }
+.booking-preview { background: var(--bg); border: 1px solid var(--divider); padding: 18px; white-space: pre-line; color: var(--off); font-size: 0.92rem; line-height: 1.7; }
+.booking-note { color: var(--muted); font-size: 0.82rem; line-height: 1.7; text-align: center; }
+.booking-error { color: #e08a8a; font-size: 0.85rem; min-height: 1.2em; text-align: center; }
 </style>
 </head>
 <body>
@@ -754,11 +776,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
       <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
     </div>
     <a class="btn btn-primary nav-cta"
-       href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site."
-       target="_blank" rel="noopener"
-       data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site."
-       data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site.">
-      <span data-pt="Falar comigo" data-fr="Me contacter">Falar comigo</span>
+       href="#agendar"
+       data-pt-href="#agendar"
+       data-fr-href="#agendar">
+      <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
     </a>
   </div>
 
@@ -775,11 +796,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
   <a class="mm-link" href="#sobre" data-pt="Sobre" data-fr="À propos">Sobre</a>
   <a class="mm-link" href="#faq" data-pt="FAQ" data-fr="FAQ">FAQ</a>
   <a class="btn btn-primary"
-     href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site."
-     target="_blank" rel="noopener"
-     data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site."
-     data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site.">
-    <span data-pt="Falar comigo" data-fr="Me contacter">Falar comigo</span>
+     href="#agendar"
+     data-pt-href="#agendar"
+     data-fr-href="#agendar">
+    <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
   </a>
   <div class="lang-toggle">
     <button class="lang-btn active" id="btn-pt-m" onclick="setLang('pt')">PT</button>
@@ -811,12 +831,11 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary"
-         href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site."
-         target="_blank" rel="noopener"
-         data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site."
-         data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site.">
+         href="#agendar"
+         data-pt-href="#agendar"
+         data-fr-href="#agendar">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-        <span data-pt="Falar comigo" data-fr="Me contacter">Falar comigo</span>
+        <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
       </a>
       <a class="btn btn-outline" href="#trabalhos">
         <span data-pt="Ver trabalhos" data-fr="Voir les réalisations">Ver trabalhos</span>
@@ -862,11 +881,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
       </a>
       <p class="local-note">&nbsp;</p>
       <a class="btn btn-outline btn-block"
-         href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+agendar+no+studio+em+Bondy."
-         target="_blank" rel="noopener"
-         data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+agendar+no+studio+em+Bondy."
-         data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site+et+j%27aimerais+r%C3%A9server+au+studio+%C3%A0+Bondy.">
-        <span data-pt="Agendar via WhatsApp" data-fr="Réserver via WhatsApp">Agendar via WhatsApp</span>
+         href="#agendar"
+         data-pt-href="#agendar"
+         data-fr-href="#agendar">
+        <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
       </a>
     </article>
 
@@ -883,11 +901,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
         </span>
       </p>
       <a class="btn btn-outline btn-block"
-         href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+saber+sobre+atendimento+a+domic%C3%ADlio."
-         target="_blank" rel="noopener"
-         data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+saber+sobre+atendimento+a+domic%C3%ADlio."
-         data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site+et+j%27aimerais+des+informations+sur+le+service+%C3%A0+domicile.">
-        <span data-pt="Consultar disponibilidade" data-fr="Consulter les disponibilités">Consultar disponibilidade</span>
+         href="#agendar"
+         data-pt-href="#agendar"
+         data-fr-href="#agendar">
+        <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
       </a>
     </article>
   </div>
@@ -959,11 +976,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
     <div class="servicos-note reveal">
       <p><span data-pt="Para valores e disponibilidade, fale comigo no WhatsApp." data-fr="Pour les tarifs et les disponibilités, contactez-moi sur WhatsApp.">Para valores e disponibilidade, fale comigo no WhatsApp.</span></p>
       <a class="btn btn-outline"
-         href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-         target="_blank" rel="noopener"
-         data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-         data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site+et+j%27aimerais+plus+d%27informations.">
-        <span data-pt="Falar no WhatsApp" data-fr="Contacter sur WhatsApp">Falar no WhatsApp</span>
+         href="#agendar"
+         data-pt-href="#agendar"
+         data-fr-href="#agendar">
+        <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
       </a>
     </div>
   </div>
@@ -988,15 +1004,74 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
           </span>
         </p>
         <a class="btn btn-primary"
-           href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-           target="_blank" rel="noopener"
-           data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-           data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site+et+j%27aimerais+plus+d%27informations.">
+           href="#agendar"
+           data-pt-href="#agendar"
+           data-fr-href="#agendar">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-          <span data-pt="Falar comigo no WhatsApp" data-fr="Me contacter sur WhatsApp">Falar comigo no WhatsApp</span>
+          <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
         </a>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION: AGENDAR ═══ -->
+<section id="agendar">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <p class="section-eyebrow"><span data-pt="Pedido de horário" data-fr="Demande de rendez-vous">Pedido de horário</span></p>
+      <h2 class="section-title"><span data-pt="Agendar" data-fr="Réserver">Agendar</span></h2>
+    </div>
+    <form class="booking-form reveal" id="booking-form" novalidate>
+      <label><span data-pt="Seu nome" data-fr="Votre nom">Seu nome</span>
+        <input id="bk-nome" type="text" autocomplete="name" placeholder="Nome">
+      </label>
+      <div>
+        <label style="margin-bottom:8px"><span data-pt="Onde você quer ser atendido?" data-fr="Où souhaitez-vous être reçu ?">Onde você quer ser atendido?</span></label>
+        <div class="chips" id="bk-local">
+          <label><input type="radio" name="local" value="studio" checked><span data-pt="Estúdio Bondy" data-fr="Studio Bondy">Estúdio Bondy</span></label>
+          <label><input type="radio" name="local" value="domicilio"><span data-pt="A domicílio" data-fr="À domicile">A domicílio</span></label>
+        </div>
+      </div>
+      <label id="bk-endereco-wrap" hidden><span data-pt="Endereço para atendimento" data-fr="Adresse du rendez-vous">Endereço para atendimento</span>
+        <input id="bk-endereco" type="text" autocomplete="street-address" placeholder="Rua, número, cidade">
+      </label>
+      <div class="booking-row">
+        <label><span data-pt="Serviço" data-fr="Prestation">Serviço</span>
+          <select id="bk-servico">
+            <option>Corte de cabelo</option><option>Barba</option><option>Corte + Barba</option>
+            <option>Sobrancelha</option><option>Sobrancelha com cera</option>
+            <option>Higienização facial</option><option>Selagem</option>
+          </select>
+        </label>
+      </div>
+      <label><span data-pt="Dia que você quer" data-fr="Jour souhaité">Dia que você quer</span>
+        <input id="bk-data" type="date">
+      </label>
+      <div>
+        <label style="margin-bottom:8px"><span data-pt="Horário" data-fr="Horaire">Horário</span></label>
+        <div class="chips" id="bk-periodo">
+          <label><input type="radio" name="periodo" value="manha"><span data-pt="Manhã" data-fr="Matin">Manhã</span></label>
+          <label><input type="radio" name="periodo" value="tarde" checked><span data-pt="Tarde" data-fr="Après-midi">Tarde</span></label>
+          <label><input type="radio" name="periodo" value="noite"><span data-pt="Noite" data-fr="Soir">Noite</span></label>
+          <label><input type="radio" name="periodo" value="exato"><span data-pt="Horário exato" data-fr="Heure précise">Horário exato</span></label>
+          <label><input type="radio" name="periodo" value="qualquer"><span data-pt="Qualquer horário" data-fr="N'importe quand">Qualquer horário</span></label>
+        </div>
+      </div>
+      <label id="bk-hora-wrap" hidden><span data-pt="Que horas?" data-fr="À quelle heure ?">Que horas?</span>
+        <input id="bk-hora" type="time" min="10:00" max="20:00">
+      </label>
+      <label><span data-pt="Algo mais? (opcional)" data-fr="Autre chose ? (optionnel)">Algo mais? (opcional)</span>
+        <textarea id="bk-obs" rows="2"></textarea>
+      </label>
+      <div class="booking-preview" id="bk-preview"></div>
+      <p class="booking-error" id="bk-error"></p>
+      <button class="btn btn-primary btn-block" type="submit">
+        <span data-pt="Enviar pedido no WhatsApp" data-fr="Envoyer sur WhatsApp">Enviar pedido no WhatsApp</span>
+      </button>
+      <p class="booking-note"><span data-pt="Isto é um pedido de horário. Eu confirmo o horário exato com você no WhatsApp." data-fr="Ceci est une demande. Je confirme l'heure exacte avec vous sur WhatsApp.">Isto é um pedido de horário. Eu confirmo o horário exato com você no WhatsApp.</span></p>
+    </form>
   </div>
 </section>
 
@@ -1074,11 +1149,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
       <span data-pt="Venha viver esta experiência." data-fr="Venez vivre cette expérience.">Venha viver esta experiência.</span>
     </p>
     <a class="btn btn-outline"
-       href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-       target="_blank" rel="noopener"
-       data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-       data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site+et+j%27aimerais+plus+d%27informations.">
-      <span data-pt="Falar comigo" data-fr="Me contacter">Falar comigo</span>
+       href="#agendar"
+       data-pt-href="#agendar"
+       data-fr-href="#agendar">
+      <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
     </a>
   </div>
 </section>
@@ -1114,11 +1188,10 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
         </a>
       </div>
       <a class="btn btn-outline"
-         href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-         target="_blank" rel="noopener"
-         data-pt-href="https://wa.me/33626467133?text=Ol%C3%A1+Caio%2C+vi+seu+site+e+gostaria+de+mais+informa%C3%A7%C3%B5es."
-         data-fr-href="https://wa.me/33626467133?text=Bonjour+Caio%2C+j%27ai+vu+votre+site+et+j%27aimerais+plus+d%27informations.">
-        <span data-pt="Falar comigo no WhatsApp" data-fr="Me contacter sur WhatsApp">Falar comigo no WhatsApp</span>
+         href="#agendar"
+         data-pt-href="#agendar"
+         data-fr-href="#agendar">
+        <span data-pt="Agendar" data-fr="Réserver">Agendar</span>
       </a>
     </div>
 
@@ -1345,6 +1418,69 @@ footer { background: #08070680; padding: 70px 0 32px; border-top: 1px solid var(
   /* ─── Footer year ─── */
   document.getElementById('f-copy').textContent =
     '© ' + new Date().getFullYear() + ' Caio Dornelas. Tous droits réservés.';
+
+
+  /* ─── Formulário de agendamento → WhatsApp ─── */
+  (function () {
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+    const $ = id => document.getElementById(id);
+    const dataInput = $('bk-data');
+    dataInput.min = new Date().toISOString().slice(0, 10);
+    const periodos = {
+      pt: { manha: 'na parte da manhã', tarde: 'na parte da tarde', noite: 'à noite', qualquer: 'qualquer horário' },
+      fr: { manha: 'le matin', tarde: "l'après-midi", noite: 'le soir', qualquer: "n'importe quelle heure" }
+    };
+    function lang() { return document.documentElement.lang.startsWith('fr') ? 'fr' : 'pt'; }
+    function periodo() { return form.querySelector('input[name=periodo]:checked').value; }
+    function mensagem() {
+      const l = lang(), nome = $('bk-nome').value.trim();
+      const localSel = form.querySelector('input[name=local]:checked').value;
+      const local = localSel === 'studio'
+        ? (l === 'fr' ? 'au studio à Bondy' : 'no studio em Bondy')
+        : (l === 'fr' ? 'à domicile' : 'a domicílio');
+      let dia = '';
+      if (dataInput.value) {
+        dia = new Date(dataInput.value + 'T12:00:00').toLocaleDateString(l === 'fr' ? 'fr-FR' : 'pt-BR',
+          { weekday: 'long', day: 'numeric', month: 'long' });
+      }
+      const p = periodo();
+      const quando = p === 'exato'
+        ? (l === 'fr' ? 'à ' : 'às ') + ($('bk-hora').value || '--:--')
+        : periodos[l][p];
+      const linhas = l === 'fr'
+        ? ['Bonjour Caio, je suis ' + (nome || '...') + '.', 'Je voudrais réserver : ' + $('bk-servico').value,
+           'Où : ' + local, 'Jour : ' + (dia || '...') + ', ' + quando]
+        : ['Olá Caio, sou ' + (nome || '...') + '.', 'Quero agendar: ' + $('bk-servico').value,
+           'Onde: ' + local, 'Dia: ' + (dia || '...') + ', ' + quando];
+      if (localSel === 'domicilio') linhas.push((l === 'fr' ? 'Adresse : ' : 'Endereço: ') + ($('bk-endereco').value.trim() || '...'));
+      const obs = $('bk-obs').value.trim();
+      if (obs) linhas.push(obs);
+      return linhas.join('\n');
+    }
+    function atualizar() {
+      $('bk-hora-wrap').hidden = periodo() !== 'exato';
+      $('bk-endereco-wrap').hidden = form.querySelector('input[name=local]:checked').value !== 'domicilio';
+      $('bk-preview').textContent = mensagem();
+    }
+    form.addEventListener('input', atualizar);
+    form.addEventListener('change', atualizar);
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(atualizar, 0)));
+    atualizar();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const l = lang();
+      const semEndereco = form.querySelector('input[name=local]:checked').value === 'domicilio' && !$('bk-endereco').value.trim();
+      if (!$('bk-nome').value.trim() || !dataInput.value || semEndereco || (periodo() === 'exato' && !$('bk-hora').value)) {
+        $('bk-error').textContent = l === 'fr'
+          ? 'Remplissez votre nom, le jour et, si besoin, l\'adresse et l\'heure.'
+          : 'Preenche seu nome, o dia e, se for a domicílio ou horário exato, o endereço e a hora.';
+        return;
+      }
+      $('bk-error').textContent = '';
+      window.open('https://wa.me/33626467133?text=' + encodeURIComponent(mensagem()), '_blank');
+    });
+  })();
 
 })();
 </script>
